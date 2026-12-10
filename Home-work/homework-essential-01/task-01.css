@@ -1,0 +1,210 @@
+:root {
+    --bg-gradient-start: #eff6ff;
+    --bg-gradient-end: #e2e8f0;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent: #0284c7;
+    --accent-soft: #e0f2fe;
+    --border-color: #e2e8f0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    line-height: 1.5;
+}
+
+.page {
+    width: 100%;
+    max-width: 680px;
+}
+
+.contact-card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 32px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #ffffff;
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+}
+
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    margin-bottom: 8px;
+}
+
+.person-name {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.person-role {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-top: 4px;
+}
+
+.card-body {
+    padding: 28px 32px;
+    display: grid;
+    gap: 22px;
+}
+
+.info-block {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-block:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.org-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.contact-list {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+}
+
+.label {
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.postal-address {
+    font-style: normal;
+    color: var(--text-main);
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    background-color: #f8fafc;
+    border-top: 1px solid var(--border-color);
+}
+
+.social-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--accent-soft);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-2px);
+    background-color: #bae6fd;
+}
+
+.social-links img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+@media (max-width: 560px) {
+    .card-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .card-body,
+    .card-header,
+    .card-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .card-footer {
+        flex-direction: column;
+        gap: 12px;
+    }
+}

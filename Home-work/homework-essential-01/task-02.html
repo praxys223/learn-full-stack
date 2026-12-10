@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essential Lesson 1 - Horizon Travel Agency</title>
+    <link rel="stylesheet" href="task-02.css">
+    <script src="task-02.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#hotels">
+                <span class="brand-mark" aria-hidden="true">HT</span>
+                <span class="brand-text">
+                    <strong>Horizon Travel</strong>
+                    <small>Туристическое агентство</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="Primary navigation">
+                <ul class="nav-list">
+                    <li><a href="#hotels">ТОП отели</a></li>
+                    <li><a href="#geolocation">Геолокация</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hotels" class="hotels-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Выбор путешественников</span>
+                    <h1>ТОП-4 отеля сезона</h1>
+                    <p>Подборка лучших курортов и городских отелей. Нажмите «Посмотреть на карте», чтобы увидеть точное расположение.</p>
+                </div>
+
+                <div class="hotels-grid">
+                    <article class="hotel-card" itemscope itemtype="http://schema.org/Hotel">
+                        <img class="hotel-photo" src="images/hotel-01.svg" alt="Alpine Peak Resort в горах Швейцарии" itemprop="image">
+                        <div class="hotel-content">
+                            <div class="hotel-meta">
+                                <span class="hotel-location" itemprop="address">Церматт, Швейцария</span>
+                                <span class="hotel-rating" aria-label="Рейтинг 5 из 5">★★★★★</span>
+                            </div>
+                            <h2 class="hotel-title" itemprop="name">Alpine Peak Resort</h2>
+                            <p class="hotel-description" itemprop="description">
+                                Уютный горнолыжный отель у подножия Маттерхорна с панорамным спа-центром, каминным залом и прямым выходом к подъёмникам.
+                            </p>
+                            <div class="hotel-footer">
+                                <span class="hotel-price">от 240 € / ночь</span>
+                                <button
+                                    type="button"
+                                    class="map-button"
+                                    data-hotel-name="Alpine Peak Resort"
+                                    data-hotel-address="Bahnhofstrasse 42, Zermatt, Switzerland"
+                                    data-lat="46.0207"
+                                    data-lng="7.7491"
+                                >
+                                    Посмотреть на карте
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card" itemscope itemtype="http://schema.org/Hotel">
+                        <img class="hotel-photo" src="images/hotel-02.svg" alt="Azure Coast Hotel на побережье Ниццы" itemprop="image">
+                        <div class="hotel-content">
+                            <div class="hotel-meta">
+                                <span class="hotel-location" itemprop="address">Ницца, Франция</span>
+                                <span class="hotel-rating" aria-label="Рейтинг 5 из 5">★★★★★</span>
+                            </div>
+                            <h2 class="hotel-title" itemprop="name">Azure Coast Hotel</h2>
+                            <p class="hotel-description" itemprop="description">
+                                Светлый курортный отель на Английской набережной с приватным пляжем, террасой на крыше и видом на Средиземное море.
+                            </p>
+                            <div class="hotel-footer">
+                                <span class="hotel-price">от 210 € / ночь</span>
+                                <button
+                                    type="button"
+                                    class="map-button"
+                                    data-hotel-name="Azure Coast Hotel"
+                                    data-hotel-address="Promenade des Anglais 65, Nice, France"
+                                    data-lat="43.6952"
+                                    data-lng="7.2653"
+                                >
+                                    Посмотреть на карте
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card" itemscope itemtype="http://schema.org/Hotel">
+                        <img class="hotel-photo" src="images/hotel-03.svg" alt="Grand City Boutique Hotel в центре Праги" itemprop="image">
+                        <div class="hotel-content">
+                            <div class="hotel-meta">
+                                <span class="hotel-location" itemprop="address">Прага, Чехия</span>
+                                <span class="hotel-rating" aria-label="Рейтинг 4 из 5">★★★★☆</span>
+                            </div>
+                            <h2 class="hotel-title" itemprop="name">Grand City Boutique Hotel</h2>
+                            <p class="hotel-description" itemprop="description">
+                                Стильный бутик-отель в историческом центре города в пяти минутах ходьбы от Староместской площади и Карлова моста.
+                            </p>
+                            <div class="hotel-footer">
+                                <span class="hotel-price">от 145 € / ночь</span>
+                                <button
+                                    type="button"
+                                    class="map-button"
+                                    data-hotel-name="Grand City Boutique Hotel"
+                                    data-hotel-address="Staromestske namesti 12, Prague, Czechia"
+                                    data-lat="50.0875"
+                                    data-lng="14.4213"
+                                >
+                                    Посмотреть на карте
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="hotel-card" itemscope itemtype="http://schema.org/Hotel">
+                        <img class="hotel-photo" src="images/hotel-04.svg" alt="Coral Lagoon Resort на Мальдивах" itemprop="image">
+                        <div class="hotel-content">
+                            <div class="hotel-meta">
+                                <span class="hotel-location" itemprop="address">Атолл Каафу, Мальдивы</span>
+                                <span class="hotel-rating" aria-label="Рейтинг 5 из 5">★★★★★</span>
+                            </div>
+                            <h2 class="hotel-title" itemprop="name">Coral Lagoon Resort</h2>
+                            <p class="hotel-description" itemprop="description">
+                                Бунгало на воде над бирюзовой лагуной с собственным коралловым рифом, дайвинг-центром и ужинами на закате.
+                            </p>
+                            <div class="hotel-footer">
+                                <span class="hotel-price">от 390 € / ночь</span>
+                                <button
+                                    type="button"
+                                    class="map-button"
+                                    data-hotel-name="Coral Lagoon Resort"
+                                    data-hotel-address="Kaafu Atoll, Male, Maldives"
+                                    data-lat="4.1755"
+                                    data-lng="73.5093"
+                                >
+                                    Посмотреть на карте
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="geolocation" class="geo-section">
+            <div class="container geo-box">
+                <div class="geo-info">
+                    <h2>Ваше текущее местоположение</h2>
+                    <p>Используйте Geolocation API браузера, чтобы определить свои координаты для подбора ближайшего офиса или маршрута.</p>
+                </div>
+                <div class="geo-controls">
+                    <button type="button" id="detect-location-btn" class="geo-button">
+                        Определить моё местоположение
+                    </button>
+                    <p id="geo-status" class="geo-status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacts" class="site-footer" itemscope itemtype="http://schema.org/TravelAgency">
+        <div class="container footer-inner">
+            <div>
+                <strong itemprop="name">Horizon Travel</strong>
+                <p class="footer-address" itemprop="address">ул. Крещатик, 24, Киев • Ежедневно с 09:00 до 20:00</p>
+            </div>
+            <div class="footer-links">
+                <a href="tel:+380441234567" itemprop="telephone">+38 (044) 123-45-67</a>
+                <a href="mailto:hello@horizontravel.example" itemprop="email">hello@horizontravel.example</a>
+            </div>
+            <div class="footer-socials">
+                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <img src="../../img/facebook.png" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <img src="../../img/instagram.png" alt="Instagram">
+                </a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <img src="../../img/youtube.png" alt="YouTube">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive map modal opened by "Посмотреть на карте" buttons -->
+    <div id="map-modal" class="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-modal-title" hidden>
+        <div class="map-modal-backdrop" data-close-modal="true"></div>
+        <div class="map-modal-dialog">
+            <div class="map-modal-header">
+                <div>
+                    <h2 id="map-modal-title">Расположение отеля</h2>
+                    <p id="map-modal-address" class="map-modal-address"></p>
+                </div>
+                <button type="button" id="close-map-btn" class="close-map-btn" aria-label="Закрыть карту">
+                    &times;
+                </button>
+            </div>
+
+            <div class="map-frame-wrapper">
+                <iframe
+                    id="hotel-map-frame"
+                    title="Карта расположения отеля"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+
+            <div class="map-modal-footer">
+                <span id="map-coords" class="map-coords"></span>
+                <a id="external-map-link" class="external-map-link" href="#" target="_blank" rel="noopener noreferrer">
+                    Открыть в Google Картах
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

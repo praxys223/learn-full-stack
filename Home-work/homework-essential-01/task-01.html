@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essential Lesson 1 - Contact Information (Microdata)</title>
+    <link rel="stylesheet" href="task-01.css">
+</head>
+<body>
+    <main class="page">
+        <!-- Contact card marked up with http://schema.org/Person microdata -->
+        <article class="contact-card" itemscope itemtype="http://schema.org/Person">
+            <header class="card-header">
+                <div class="avatar" aria-hidden="true">CS</div>
+                <div class="identity">
+                    <span class="badge">Учебный центр • Контакты</span>
+                    <h1 class="person-name" itemprop="name">Александр Коваленко</h1>
+                    <p class="person-role" itemprop="jobTitle">
+                        Координатор и преподаватель курса HTML5 &amp; CSS3 Essential
+                    </p>
+                </div>
+            </header>
+
+            <section class="card-body">
+                <div class="info-block" itemprop="worksFor" itemscope itemtype="http://schema.org/Organization">
+                    <h2 class="section-title">Учебное заведение</h2>
+                    <p class="org-name" itemprop="name">CyberBionic Systematics</p>
+                    <p class="info-line">
+                        <span class="label">Официальный сайт:</span>
+                        <a href="https://edu.cbsystematics.com" target="_blank" rel="noopener noreferrer" itemprop="url">
+                            edu.cbsystematics.com
+                        </a>
+                    </p>
+                </div>
+
+                <div class="info-block">
+                    <h2 class="section-title">Связь</h2>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="label">Телефон:</span>
+                            <a href="tel:+380800750312" itemprop="telephone">0 800 750 312</a>
+                        </li>
+                        <li>
+                            <span class="label">Email:</span>
+                            <a href="mailto:edu@cbsystematics.com" itemprop="email">edu@cbsystematics.com</a>
+                        </li>
+                        <li>
+                            <span class="label">Платформа:</span>
+                            <a href="https://itvdn.com" target="_blank" rel="noopener noreferrer" itemprop="url">
+                                itvdn.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-block">
+                    <h2 class="section-title">Адрес офиса</h2>
+                    <address class="postal-address" itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
+                        <span itemprop="streetAddress">ул. Евгения Сверстюка, 19, 5 этаж</span>,
+                        <span itemprop="addressLocality">Киев</span>,
+                        <span itemprop="postalCode">02002</span>,
+                        <span itemprop="addressCountry">Украина</span>
+                    </address>
+                </div>
+            </section>
+
+            <footer class="card-footer">
+                <span class="social-label">Социальные сети:</span>
+                <div class="social-links">
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" itemprop="sameAs" aria-label="Facebook">
+                        <img src="../../img/facebook.png" alt="Facebook">
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" itemprop="sameAs" aria-label="Instagram">
+                        <img src="../../img/instagram.png" alt="Instagram">
+                    </a>
+                    <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" itemprop="sameAs" aria-label="YouTube">
+                        <img src="../../img/youtube.png" alt="YouTube">
+                    </a>
+                </div>
+            </footer>
+        </article>
+    </main>
+</body>
+</html>

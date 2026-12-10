@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Alpine Peak Resort illustration">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3c72"/>
+      <stop offset="100%" stop-color="#6fa8dc"/>
+    </linearGradient>
+    <linearGradient id="snow1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d7e6f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky1)"/>
+  <circle cx="520" cy="82" r="34" fill="#ffe699" opacity="0.92"/>
+  <polygon points="0,310 140,145 280,310" fill="#415a77"/>
+  <polygon points="140,145 188,202 152,198 138,215 112,196" fill="url(#snow1)"/>
+  <polygon points="180,310 350,115 520,310" fill="#2d435c"/>
+  <polygon points="350,115 415,190 375,184 350,206 324,183 292,190" fill="url(#snow1)"/>
+  <polygon points="400,310 560,165 640,250 640,310" fill="#4f6d8a"/>
+  <rect x="0" y="305" width="640" height="95" fill="#e8f1f8"/>
+  <!-- Chalet hotel building -->
+  <rect x="195" y="215" width="250" height="105" rx="4" fill="#7f4f24"/>
+  <polygon points="175,220 320,145 465,220" fill="#4a2c11"/>
+  <rect x="220" y="238" width="42" height="36" rx="2" fill="#ffd166"/>
+  <rect x="299" y="238" width="42" height="36" rx="2" fill="#ffd166"/>
+  <rect x="378" y="238" width="42" height="36" rx="2" fill="#ffd166"/>
+  <rect x="295" y="282" width="50" height="38" rx="3" fill="#3a220d"/>
+  <!-- Pine trees -->
+  <polygon points="90,320 120,245 150,320" fill="#2d6a4f"/>
+  <polygon points="118,325 145,260 172,325" fill="#1b4332"/>
+  <polygon points="485,320 515,248 545,320" fill="#2d6a4f"/>
+  <polygon points="520,325 552,258 584,325" fill="#1b4332"/>
+</svg>
