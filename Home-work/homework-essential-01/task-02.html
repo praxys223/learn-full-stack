@@ -29,28 +29,48 @@
     </header>
 
     <main>
+        <section class="resort-hero">
+            <div class="container hero-inner">
+                <span class="hero-pill">Море • Горы • Исторические города</span>
+                <h1>Солнечные маршруты и лучшие отели Украины</h1>
+                <p>
+                    От побережья Чёрного моря в Одессе до горных вершин Буковеля и уютных улочек Львова — выберите идеальное место для отдыха и откройте его на карте.
+                </p>
+                <div class="hero-actions">
+                    <a class="hero-cta" href="#hotels">Смотреть ТОП-4 отеля</a>
+                    <a class="hero-secondary" href="#geolocation">Моё местоположение</a>
+                </div>
+            </div>
+            <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,36 C240,86 480,0 720,42 C960,84 1200,16 1440,52 L1440,90 L0,90 Z"></path>
+            </svg>
+        </section>
+
         <section id="hotels" class="hotels-section">
             <div class="container">
                 <div class="section-heading">
-                    <span class="eyebrow">Лучшие отели Украины • Booking.com</span>
-                    <h1>ТОП-4 отеля Украины</h1>
+                    <span class="eyebrow">Курортная коллекция • Booking.com</span>
+                    <h2>ТОП-4 отеля Украины</h2>
                     <p>Подборка популярных отелей Украины по версии Booking.com. Нажмите «Посмотреть на карте», чтобы увидеть точное расположение.</p>
                 </div>
 
                 <div class="hotels-grid">
                     <article class="hotel-card" itemscope itemtype="http://schema.org/Hotel">
-                        <img class="hotel-photo" src="images/hotel-nemo-odessa.webp" alt="NEMO Hotel Resort &amp; SPA, Одесса" itemprop="image">
+                        <div class="hotel-media">
+                            <img class="hotel-photo" src="images/hotel-nemo-odessa.webp" alt="NEMO Hotel Resort &amp; SPA, Одесса" itemprop="image">
+                            <span class="hotel-badge">★ 9,9 • Превосходно</span>
+                        </div>
                         <div class="hotel-content">
                             <div class="hotel-meta">
                                 <span class="hotel-location" itemprop="address">Одесса, пляж Ланжерон</span>
                                 <span class="hotel-rating" aria-label="Рейтинг 5 из 5">★★★★★</span>
                             </div>
-                            <h2 class="hotel-title" itemprop="name">NEMO Hotel Resort &amp; SPA</h2>
+                            <h3 class="hotel-title" itemprop="name">NEMO Hotel Resort &amp; SPA</h3>
                             <p class="hotel-description" itemprop="description">
                                 Курортный спа-отель NEMO расположен в парковой зоне на пляже Ланжерон непосредственно на побережье Чёрного моря.
                             </p>
                             <div class="hotel-footer">
-                                <span class="hotel-score">Оценка Booking.com: <strong>9,9</strong></span>
+                                <span class="hotel-score">Booking.com: <strong>9,9</strong></span>
                                 <button
                                     type="button"
                                     class="map-button"
@@ -66,18 +86,21 @@
                     </article>
 
                     <article class="hotel-card" itemscope itemtype="http://schema.org/Hotel">
-                        <img class="hotel-photo" src="images/hotel-lev-lviv.webp" alt="LEV Lifestyle Hotel - Maestro, Львов" itemprop="image">
+                        <div class="hotel-media">
+                            <img class="hotel-photo" src="images/hotel-lev-lviv.webp" alt="LEV Lifestyle Hotel - Maestro, Львов" itemprop="image">
+                            <span class="hotel-badge">★ 9,5 • Превосходно</span>
+                        </div>
                         <div class="hotel-content">
                             <div class="hotel-meta">
                                 <span class="hotel-location" itemprop="address">Львов, ул. Шевченко</span>
                                 <span class="hotel-rating" aria-label="Рейтинг 4 из 5">★★★★☆</span>
                             </div>
-                            <h2 class="hotel-title" itemprop="name">LEV Lifestyle Hotel - Maestro</h2>
+                            <h3 class="hotel-title" itemprop="name">LEV Lifestyle Hotel - Maestro</h3>
                             <p class="hotel-description" itemprop="description">
                                 LEV Lifestyle Hotel - Maestro — это отель, расположенный в городе Львов. К услугам гостей общий лаундж, терраса, ресторан и бар.
                             </p>
                             <div class="hotel-footer">
-                                <span class="hotel-score">Оценка Booking.com: <strong>9,5</strong></span>
+                                <span class="hotel-score">Booking.com: <strong>9,5</strong></span>
                                 <button
                                     type="button"
                                     class="map-button"
@@ -93,18 +116,21 @@
                     </article>
 
                     <article class="hotel-card" itemscope itemtype="http://schema.org/Hotel">
-                        <img class="hotel-photo" src="images/hotel-shpitsi-bukovel.webp" alt="ШПИЦІ hotel &amp; SPA, Поляница" itemprop="image">
+                        <div class="hotel-media">
+                            <img class="hotel-photo" src="images/hotel-shpitsi-bukovel.webp" alt="ШПИЦІ hotel &amp; SPA, Поляница" itemprop="image">
+                            <span class="hotel-badge">★ 9,9 • Карпаты</span>
+                        </div>
                         <div class="hotel-content">
                             <div class="hotel-meta">
                                 <span class="hotel-location" itemprop="address">Поляница, Карпаты</span>
-                                <span class="hotel-rating" aria-label="Оценка 9.9 на Booking.com">★ 9,9</span>
+                                <span class="hotel-rating" aria-label="Рейтинг 5 из 5">★★★★★</span>
                             </div>
-                            <h2 class="hotel-title" itemprop="name">ШПИЦІ hotel &amp; SPA</h2>
+                            <h3 class="hotel-title" itemprop="name">ШПИЦІ hotel &amp; SPA</h3>
                             <p class="hotel-description" itemprop="description">
                                 ШПИЦІ hotel &amp; SPA — это отель в городе Поляница. К услугам гостей бар, ресторан, детский клуб, доставка еды и напитков, а также бесплатный Wi-Fi на всей территории.
                             </p>
                             <div class="hotel-footer">
-                                <span class="hotel-score">Оценка Booking.com: <strong>9,9</strong></span>
+                                <span class="hotel-score">Booking.com: <strong>9,9</strong></span>
                                 <button
                                     type="button"
                                     class="map-button"
@@ -120,18 +146,21 @@
                     </article>
 
                     <article class="hotel-card" itemscope itemtype="http://schema.org/Hotel">
-                        <img class="hotel-photo" src="images/hotel-vatra-ternopil.webp" alt="VATRA HOTEL, Тернополь" itemprop="image">
+                        <div class="hotel-media">
+                            <img class="hotel-photo" src="images/hotel-vatra-ternopil.webp" alt="VATRA HOTEL, Тернополь" itemprop="image">
+                            <span class="hotel-badge">★ 9,4 • Уют</span>
+                        </div>
                         <div class="hotel-content">
                             <div class="hotel-meta">
                                 <span class="hotel-location" itemprop="address">Тернополь</span>
-                                <span class="hotel-rating" aria-label="Оценка 9.4 на Booking.com">★ 9,4</span>
+                                <span class="hotel-rating" aria-label="Рейтинг 4 из 5">★★★★☆</span>
                             </div>
-                            <h2 class="hotel-title" itemprop="name">VATRA HOTEL</h2>
+                            <h3 class="hotel-title" itemprop="name">VATRA HOTEL</h3>
                             <p class="hotel-description" itemprop="description">
                                 VATRA HOTEL — это отель в городе Тернополь. К услугам гостей бар и бесплатный Wi-Fi. В ресторане подают блюда местной кухни. Также в распоряжении гостей бесплатная частная парковка.
                             </p>
                             <div class="hotel-footer">
-                                <span class="hotel-score">Оценка Booking.com: <strong>9,4</strong></span>
+                                <span class="hotel-score">Booking.com: <strong>9,4</strong></span>
                                 <button
                                     type="button"
                                     class="map-button"

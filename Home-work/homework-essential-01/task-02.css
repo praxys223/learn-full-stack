@@ -1,13 +1,15 @@
 :root {
-    --bg-page: #f8fafc;
+    --bg-sand: #fdf8f1;
     --bg-surface: #ffffff;
-    --bg-header: #0f172a;
-    --text-main: #0f172a;
-    --text-muted: #475569;
-    --accent: #0284c7;
-    --accent-hover: #0369a1;
-    --accent-soft: #e0f2fe;
-    --border: #e2e8f0;
+    --bg-ocean-deep: #0b3b49;
+    --bg-ocean-mid: #0f6270;
+    --bg-turquoise: #14b8a6;
+    --sun-amber: #f59e0b;
+    --sunset-coral: #ea580c;
+    --sunset-coral-hover: #c2410c;
+    --text-main: #132a36;
+    --text-muted: #526773;
+    --border-sand: #eadfce;
 }
 
 *,
@@ -23,10 +25,10 @@ html {
 }
 
 body {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     color: var(--text-main);
-    background-color: var(--bg-page);
-    line-height: 1.55;
+    background-color: var(--bg-sand);
+    line-height: 1.6;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -34,6 +36,13 @@ body {
 
 main {
     flex: 1;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.01em;
 }
 
 .container {
@@ -45,12 +54,13 @@ main {
 
 /* Header & Navigation */
 .site-header {
-    background-color: var(--bg-header);
+    background: rgba(11, 59, 73, 0.94);
+    backdrop-filter: blur(10px);
     color: #ffffff;
     position: sticky;
     top: 0;
-    z-index: 10;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    z-index: 20;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .header-inner {
@@ -71,15 +81,17 @@ main {
 }
 
 .brand-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--sun-amber), var(--sunset-coral));
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
     font-size: 16px;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
 }
 
 .brand-text {
@@ -94,37 +106,138 @@ main {
 
 .brand-text small {
     font-size: 12px;
-    color: #94a3b8;
+    color: #b7dfe6;
 }
 
 .nav-list {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 26px;
 }
 
 .nav-list a {
-    color: #e2e8f0;
+    color: #f1f5f9;
     text-decoration: none;
     font-weight: 600;
     font-size: 15px;
-    transition: color 0.2s ease;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-list a:hover {
-    color: #38bdf8;
+    color: #fde68a;
+    border-bottom-color: var(--sun-amber);
+}
+
+/* Resort Hero Banner */
+.resort-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.32), transparent 38%),
+        radial-gradient(circle at 12% 80%, rgba(20, 184, 166, 0.35), transparent 42%),
+        linear-gradient(135deg, var(--bg-ocean-deep) 0%, var(--bg-ocean-mid) 55%, #0d9488 100%);
+    color: #ffffff;
+    padding: 64px 0 96px;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    text-align: center;
+}
+
+.hero-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #fef3c7;
+    margin-bottom: 18px;
+}
+
+.resort-hero h1 {
+    font-size: clamp(30px, 4.5vw, 46px);
+    line-height: 1.18;
+    margin-bottom: 16px;
+    text-shadow: 0 4px 18px rgba(11, 59, 73, 0.35);
+}
+
+.resort-hero p {
+    font-size: 17px;
+    color: #e0f2fe;
+    max-width: 620px;
+    margin: 0 auto 28px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.hero-cta,
+.hero-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-cta {
+    background: linear-gradient(135deg, var(--sun-amber), var(--sunset-coral));
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(234, 88, 12, 0.35);
+}
+
+.hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(234, 88, 12, 0.45);
+}
+
+.hero-secondary {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+    transform: translateY(-2px);
+}
+
+.hero-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 68px;
+    fill: var(--bg-sand);
+    display: block;
 }
 
 /* Hotels Section */
 .hotels-section {
-    padding: 48px 0 40px;
+    padding: 36px 0 44px;
 }
 
 .section-heading {
     text-align: center;
-    max-width: 640px;
-    margin: 0 auto 36px;
+    max-width: 660px;
+    margin: 0 auto 38px;
 }
 
 .eyebrow {
@@ -133,15 +246,16 @@ main {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    padding: 4px 12px;
+    color: #0f766e;
+    background-color: #ccfbf1;
+    padding: 5px 14px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
-.section-heading h1 {
-    font-size: 32px;
+.section-heading h2 {
+    font-size: 34px;
+    color: var(--bg-ocean-deep);
     margin-bottom: 10px;
 }
 
@@ -152,34 +266,60 @@ main {
 .hotels-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px;
+    gap: 28px;
 }
 
 .hotel-card {
     background-color: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
+    border: 1px solid var(--border-sand);
+    border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 14px 30px rgba(19, 42, 54, 0.08);
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
 }
 
 .hotel-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+    transform: translateY(-6px);
+    box-shadow: 0 22px 42px rgba(15, 98, 112, 0.16);
+}
+
+.hotel-media {
+    position: relative;
+    overflow: hidden;
+    height: 245px;
+    background-color: #dbeafe;
 }
 
 .hotel-photo {
     width: 100%;
-    height: 220px;
+    height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.45s ease;
+}
+
+.hotel-card:hover .hotel-photo {
+    transform: scale(1.06);
+}
+
+.hotel-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(11, 59, 73, 0.88);
+    backdrop-filter: blur(4px);
+    color: #fef3c7;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .hotel-content {
-    padding: 20px 22px 22px;
+    padding: 22px 24px 24px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -195,24 +335,29 @@ main {
 }
 
 .hotel-location {
-    color: var(--accent);
-    font-weight: 600;
+    color: #0f766e;
+    font-weight: 700;
+    background-color: #f0fdfa;
+    padding: 3px 10px;
+    border-radius: 999px;
 }
 
 .hotel-rating {
-    color: #f59e0b;
-    letter-spacing: 1px;
+    color: var(--sun-amber);
+    letter-spacing: 1.5px;
+    font-size: 14px;
 }
 
 .hotel-title {
-    font-size: 21px;
+    font-size: 22px;
+    color: var(--bg-ocean-deep);
     margin-bottom: 10px;
 }
 
 .hotel-description {
     color: var(--text-muted);
     font-size: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     flex: 1;
 }
 
@@ -221,8 +366,8 @@ main {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-sand);
 }
 
 .hotel-score {
@@ -233,29 +378,32 @@ main {
 .hotel-score strong {
     display: inline-block;
     margin-left: 4px;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background-color: #003580;
-    color: #ffffff;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background-color: #0b3b49;
+    color: #fef3c7;
     font-size: 14px;
 }
 
 .map-button,
 .geo-button {
     border: none;
-    border-radius: 10px;
-    padding: 10px 16px;
+    border-radius: 999px;
+    padding: 11px 18px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     color: #ffffff;
-    background-color: var(--accent);
-    transition: background-color 0.2s ease, transform 0.15s ease;
+    background: linear-gradient(135deg, #0d9488, var(--bg-ocean-mid));
+    box-shadow: 0 6px 14px rgba(15, 98, 112, 0.24);
+    transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .map-button:hover,
 .geo-button:hover {
-    background-color: var(--accent-hover);
+    background: linear-gradient(135deg, var(--sun-amber), var(--sunset-coral));
+    box-shadow: 0 8px 18px rgba(234, 88, 12, 0.3);
+    transform: translateY(-1px);
 }
 
 .map-button:active,
@@ -265,22 +413,24 @@ main {
 
 /* Geolocation Section */
 .geo-section {
-    padding: 16px 0 48px;
+    padding: 12px 0 56px;
 }
 
 .geo-box {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px 28px;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+    border: 1px solid #ccebe6;
+    border-radius: 20px;
+    padding: 28px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
+    box-shadow: 0 12px 28px rgba(15, 98, 112, 0.08);
 }
 
 .geo-info h2 {
-    font-size: 20px;
+    font-size: 23px;
+    color: var(--bg-ocean-deep);
     margin-bottom: 6px;
 }
 
@@ -310,9 +460,10 @@ main {
 
 /* Footer */
 .site-footer {
-    background-color: var(--bg-header);
+    background: linear-gradient(135deg, var(--bg-ocean-deep), #072832);
     color: #cbd5e1;
-    padding: 26px 0;
+    padding: 30px 0;
+    border-top: 4px solid var(--sun-amber);
 }
 
 .footer-inner {
@@ -325,12 +476,12 @@ main {
 
 .site-footer strong {
     color: #ffffff;
-    font-size: 16px;
+    font-size: 17px;
 }
 
 .footer-address {
     font-size: 13px;
-    color: #94a3b8;
+    color: #b7dfe6;
     margin-top: 4px;
 }
 
@@ -342,7 +493,7 @@ main {
 }
 
 .footer-links a {
-    color: #38bdf8;
+    color: #fde68a;
     text-decoration: none;
 }
 
@@ -357,18 +508,19 @@ main {
 }
 
 .footer-socials a {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.14);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-socials a:hover {
-    background-color: rgba(56, 189, 248, 0.35);
+    background-color: var(--sun-amber);
+    transform: translateY(-2px);
 }
 
 .footer-socials img {
@@ -395,17 +547,19 @@ main {
 .map-modal-backdrop {
     position: absolute;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.65);
+    background-color: rgba(11, 59, 73, 0.72);
+    backdrop-filter: blur(4px);
 }
 
 .map-modal-dialog {
     position: relative;
     width: 100%;
-    max-width: 760px;
+    max-width: 780px;
     background-color: var(--bg-surface);
-    border-radius: 16px;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+    border: 1px solid var(--border-sand);
+    box-shadow: 0 28px 56px rgba(11, 59, 73, 0.35);
     z-index: 1;
 }
 
@@ -414,40 +568,42 @@ main {
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    padding: 18px 22px;
-    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    background: linear-gradient(135deg, var(--bg-ocean-deep), var(--bg-ocean-mid));
+    color: #ffffff;
 }
 
 .map-modal-header h2 {
-    font-size: 20px;
+    font-size: 21px;
 }
 
 .map-modal-address {
     font-size: 14px;
-    color: var(--text-muted);
-    margin-top: 2px;
+    color: #bae6fd;
+    margin-top: 3px;
 }
 
 .close-map-btn {
     border: none;
-    background: #f1f5f9;
-    color: var(--text-main);
-    width: 34px;
-    height: 34px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     font-size: 22px;
     line-height: 1;
     cursor: pointer;
     flex-shrink: 0;
+    transition: background-color 0.2s ease;
 }
 
 .close-map-btn:hover {
-    background: #e2e8f0;
+    background: var(--sunset-coral);
 }
 
 .map-frame-wrapper {
     width: 100%;
-    height: 380px;
+    height: 390px;
     background-color: #e2e8f0;
 }
 
@@ -463,9 +619,9 @@ main {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 22px;
-    background-color: #f8fafc;
-    border-top: 1px solid var(--border);
+    padding: 14px 24px;
+    background-color: var(--bg-sand);
+    border-top: 1px solid var(--border-sand);
     flex-wrap: wrap;
 }
 
@@ -476,8 +632,8 @@ main {
 
 .external-map-link {
     font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
+    font-weight: 700;
+    color: var(--sunset-coral);
     text-decoration: none;
 }
 
@@ -508,6 +664,10 @@ main {
     .header-inner {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .resort-hero {
+        padding: 46px 0 76px;
     }
 
     .hotel-footer {
