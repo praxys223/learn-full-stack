@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essential Lesson 1 - Horizon Travel Agency</title>
     <link rel="stylesheet" href="task-02.css">
-    <script src="task-02.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -21,7 +20,7 @@
             <nav class="main-nav" aria-label="Primary navigation">
                 <ul class="nav-list">
                     <li><a href="#hotels">ТОП отели</a></li>
-                    <li><a href="#geolocation">Геолокация</a></li>
+                    <li><a href="#advantages">О курорте</a></li>
                     <li><a href="#contacts">Контакты</a></li>
                 </ul>
             </nav>
@@ -29,6 +28,13 @@
     </header>
 
     <main>
+        <!-- Pure CSS radio toggles to open/close each hotel's map without JavaScript -->
+        <input class="map-toggle" type="radio" name="hotel-map" id="map-none" checked>
+        <input class="map-toggle" type="radio" name="hotel-map" id="map-nemo">
+        <input class="map-toggle" type="radio" name="hotel-map" id="map-lev">
+        <input class="map-toggle" type="radio" name="hotel-map" id="map-shpitsi">
+        <input class="map-toggle" type="radio" name="hotel-map" id="map-vatra">
+
         <section class="resort-hero">
             <div class="container hero-inner">
                 <span class="hero-pill">Море • Горы • Исторические города</span>
@@ -38,7 +44,7 @@
                 </p>
                 <div class="hero-actions">
                     <a class="hero-cta" href="#hotels">Смотреть ТОП-4 отеля</a>
-                    <a class="hero-secondary" href="#geolocation">Моё местоположение</a>
+                    <a class="hero-secondary" href="#contacts">Связаться с нами</a>
                 </div>
             </div>
             <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -71,16 +77,7 @@
                             </p>
                             <div class="hotel-footer">
                                 <span class="hotel-score">Booking.com: <strong>9,9</strong></span>
-                                <button
-                                    type="button"
-                                    class="map-button"
-                                    data-hotel-name="NEMO Hotel Resort & SPA"
-                                    data-hotel-address="пляж Ланжерон, 25, Одесса, Украина"
-                                    data-lat="46.477074"
-                                    data-lng="30.765216"
-                                >
-                                    Посмотреть на карте
-                                </button>
+                                <label for="map-nemo" class="map-button">Посмотреть на карте</label>
                             </div>
                         </div>
                     </article>
@@ -101,16 +98,7 @@
                             </p>
                             <div class="hotel-footer">
                                 <span class="hotel-score">Booking.com: <strong>9,5</strong></span>
-                                <button
-                                    type="button"
-                                    class="map-button"
-                                    data-hotel-name="LEV Lifestyle Hotel - Maestro"
-                                    data-hotel-address="ул. Тараса Шевченко, 73А, Львов, Украина"
-                                    data-lat="49.847672"
-                                    data-lng="24.000320"
-                                >
-                                    Посмотреть на карте
-                                </button>
+                                <label for="map-lev" class="map-button">Посмотреть на карте</label>
                             </div>
                         </div>
                     </article>
@@ -131,16 +119,7 @@
                             </p>
                             <div class="hotel-footer">
                                 <span class="hotel-score">Booking.com: <strong>9,9</strong></span>
-                                <button
-                                    type="button"
-                                    class="map-button"
-                                    data-hotel-name="ШПИЦІ hotel & SPA"
-                                    data-hotel-address="ул. Горишков, 348, с. Поляница (Буковель), Украина"
-                                    data-lat="48.311524"
-                                    data-lng="24.442397"
-                                >
-                                    Посмотреть на карте
-                                </button>
+                                <label for="map-shpitsi" class="map-button">Посмотреть на карте</label>
                             </div>
                         </div>
                     </article>
@@ -161,16 +140,7 @@
                             </p>
                             <div class="hotel-footer">
                                 <span class="hotel-score">Booking.com: <strong>9,4</strong></span>
-                                <button
-                                    type="button"
-                                    class="map-button"
-                                    data-hotel-name="VATRA HOTEL"
-                                    data-hotel-address="ул. Микулинецкая, 25А, Тернополь, Украина"
-                                    data-lat="49.527498"
-                                    data-lng="25.605186"
-                                >
-                                    Посмотреть на карте
-                                </button>
+                                <label for="map-vatra" class="map-button">Посмотреть на карте</label>
                             </div>
                         </div>
                     </article>
@@ -178,20 +148,133 @@
             </div>
         </section>
 
-        <section id="geolocation" class="geo-section">
-            <div class="container geo-box">
-                <div class="geo-info">
-                    <h2>Ваше текущее местоположение</h2>
-                    <p>Используйте Geolocation API браузера, чтобы определить свои координаты для подбора ближайшего офиса или маршрута.</p>
+        <section id="advantages" class="resort-features">
+            <div class="container features-grid">
+                <div class="feature-card">
+                    <h3>Проверенные курорты</h3>
+                    <p>Отели с высоким рейтингом гостей на Booking.com от 9,4 до 9,9 баллов.</p>
                 </div>
-                <div class="geo-controls">
-                    <button type="button" id="detect-location-btn" class="geo-button">
-                        Определить моё местоположение
-                    </button>
-                    <p id="geo-status" class="geo-status" aria-live="polite"></p>
+                <div class="feature-card">
+                    <h3>От моря до Карпат</h3>
+                    <p>Пляжный отдых в Одессе, СПА в Буковеле и культурные уик-энды во Львове и Тернополе.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Удобная навигация</h3>
+                    <p>Мгновенный просмотр расположения каждого отеля на интерактивной карте без перезагрузки страницы.</p>
                 </div>
             </div>
         </section>
+
+        <!-- Pure CSS Map Modals (controlled via #map-*:checked ~ .map-modals) -->
+        <div class="map-modals">
+            <div id="modal-nemo" class="map-modal" role="dialog" aria-labelledby="title-nemo">
+                <label for="map-none" class="map-modal-backdrop" aria-label="Закрыть карту"></label>
+                <div class="map-modal-dialog">
+                    <div class="map-modal-header">
+                        <div>
+                            <h2 id="title-nemo">NEMO Hotel Resort &amp; SPA</h2>
+                            <p class="map-modal-address">пляж Ланжерон, 25, Одесса, Украина</p>
+                        </div>
+                        <label for="map-none" class="close-map-btn" aria-label="Закрыть карту">&times;</label>
+                    </div>
+                    <div class="map-frame-wrapper">
+                        <iframe
+                            title="Карта расположения NEMO Hotel Resort & SPA"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=30.7502%2C46.4621%2C30.7802%2C46.4921&amp;layer=mapnik&amp;marker=46.477074%2C30.765216"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+                    <div class="map-modal-footer">
+                        <span class="map-coords">Координаты: 46.4771, 30.7652</span>
+                        <a class="external-map-link" href="https://www.google.com/maps?q=46.477074,30.765216" target="_blank" rel="noopener noreferrer">
+                            Открыть в Google Картах
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-lev" class="map-modal" role="dialog" aria-labelledby="title-lev">
+                <label for="map-none" class="map-modal-backdrop" aria-label="Закрыть карту"></label>
+                <div class="map-modal-dialog">
+                    <div class="map-modal-header">
+                        <div>
+                            <h2 id="title-lev">LEV Lifestyle Hotel - Maestro</h2>
+                            <p class="map-modal-address">ул. Тараса Шевченко, 73А, Львов, Украина</p>
+                        </div>
+                        <label for="map-none" class="close-map-btn" aria-label="Закрыть карту">&times;</label>
+                    </div>
+                    <div class="map-frame-wrapper">
+                        <iframe
+                            title="Карта расположения LEV Lifestyle Hotel - Maestro"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=23.9853%2C49.8327%2C24.0153%2C49.8627&amp;layer=mapnik&amp;marker=49.847672%2C24.000320"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+                    <div class="map-modal-footer">
+                        <span class="map-coords">Координаты: 49.8477, 24.0003</span>
+                        <a class="external-map-link" href="https://www.google.com/maps?q=49.847672,24.000320" target="_blank" rel="noopener noreferrer">
+                            Открыть в Google Картах
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-shpitsi" class="map-modal" role="dialog" aria-labelledby="title-shpitsi">
+                <label for="map-none" class="map-modal-backdrop" aria-label="Закрыть карту"></label>
+                <div class="map-modal-dialog">
+                    <div class="map-modal-header">
+                        <div>
+                            <h2 id="title-shpitsi">ШПИЦІ hotel &amp; SPA</h2>
+                            <p class="map-modal-address">ул. Горишков, 348, с. Поляница (Буковель), Украина</p>
+                        </div>
+                        <label for="map-none" class="close-map-btn" aria-label="Закрыть карту">&times;</label>
+                    </div>
+                    <div class="map-frame-wrapper">
+                        <iframe
+                            title="Карта расположения ШПИЦІ hotel & SPA"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=24.4274%2C48.2965%2C24.4574%2C48.3265&amp;layer=mapnik&amp;marker=48.311524%2C24.442397"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+                    <div class="map-modal-footer">
+                        <span class="map-coords">Координаты: 48.3115, 24.4424</span>
+                        <a class="external-map-link" href="https://www.google.com/maps?q=48.311524,24.442397" target="_blank" rel="noopener noreferrer">
+                            Открыть в Google Картах
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-vatra" class="map-modal" role="dialog" aria-labelledby="title-vatra">
+                <label for="map-none" class="map-modal-backdrop" aria-label="Закрыть карту"></label>
+                <div class="map-modal-dialog">
+                    <div class="map-modal-header">
+                        <div>
+                            <h2 id="title-vatra">VATRA HOTEL</h2>
+                            <p class="map-modal-address">ул. Микулинецкая, 25А, Тернополь, Украина</p>
+                        </div>
+                        <label for="map-none" class="close-map-btn" aria-label="Закрыть карту">&times;</label>
+                    </div>
+                    <div class="map-frame-wrapper">
+                        <iframe
+                            title="Карта расположения VATRA HOTEL"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=25.5902%2C49.5125%2C25.6202%2C49.5425&amp;layer=mapnik&amp;marker=49.527498%2C25.605186"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+                    <div class="map-modal-footer">
+                        <span class="map-coords">Координаты: 49.5275, 25.6052</span>
+                        <a class="external-map-link" href="https://www.google.com/maps?q=49.527498,25.605186" target="_blank" rel="noopener noreferrer">
+                            Открыть в Google Картах
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer id="contacts" class="site-footer" itemscope itemtype="http://schema.org/TravelAgency">
@@ -217,37 +300,5 @@
             </div>
         </div>
     </footer>
-
-    <!-- Interactive map modal opened by "Посмотреть на карте" buttons -->
-    <div id="map-modal" class="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-modal-title" hidden>
-        <div class="map-modal-backdrop" data-close-modal="true"></div>
-        <div class="map-modal-dialog">
-            <div class="map-modal-header">
-                <div>
-                    <h2 id="map-modal-title">Расположение отеля</h2>
-                    <p id="map-modal-address" class="map-modal-address"></p>
-                </div>
-                <button type="button" id="close-map-btn" class="close-map-btn" aria-label="Закрыть карту">
-                    &times;
-                </button>
-            </div>
-
-            <div class="map-frame-wrapper">
-                <iframe
-                    id="hotel-map-frame"
-                    title="Карта расположения отеля"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-            </div>
-
-            <div class="map-modal-footer">
-                <span id="map-coords" class="map-coords"></span>
-                <a id="external-map-link" class="external-map-link" href="#" target="_blank" rel="noopener noreferrer">
-                    Открыть в Google Картах
-                </a>
-            </div>
-        </div>
-    </div>
 </body>
 </html>

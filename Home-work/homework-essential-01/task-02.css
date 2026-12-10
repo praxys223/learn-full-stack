@@ -385,8 +385,16 @@ h3 {
     font-size: 14px;
 }
 
-.map-button,
-.geo-button {
+.map-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.map-button {
+    display: inline-block;
+    text-align: center;
+    user-select: none;
     border: none;
     border-radius: 999px;
     padding: 11px 18px;
@@ -399,63 +407,44 @@ h3 {
     transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.map-button:hover,
-.geo-button:hover {
+.map-button:hover {
     background: linear-gradient(135deg, var(--sun-amber), var(--sunset-coral));
     box-shadow: 0 8px 18px rgba(234, 88, 12, 0.3);
     transform: translateY(-1px);
 }
 
-.map-button:active,
-.geo-button:active {
+.map-button:active {
     transform: scale(0.98);
 }
 
-/* Geolocation Section */
-.geo-section {
-    padding: 12px 0 56px;
+/* Resort Advantages Section */
+.resort-features {
+    padding: 10px 0 56px;
 }
 
-.geo-box {
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
     background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
     border: 1px solid #ccebe6;
-    border-radius: 20px;
-    padding: 28px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    box-shadow: 0 12px 28px rgba(15, 98, 112, 0.08);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 24px rgba(15, 98, 112, 0.06);
 }
 
-.geo-info h2 {
-    font-size: 23px;
+.feature-card h3 {
+    font-size: 19px;
     color: var(--bg-ocean-deep);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
-.geo-info p {
-    color: var(--text-muted);
+.feature-card p {
     font-size: 14px;
-    max-width: 540px;
-}
-
-.geo-controls {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.geo-status {
-    font-size: 13px;
     color: var(--text-muted);
-    text-align: right;
-}
-
-.geo-status.is-error {
-    color: #dc2626;
 }
 
 /* Footer */
@@ -529,19 +518,22 @@ h3 {
     object-fit: contain;
 }
 
-/* Map Modal */
-.map-modal[hidden] {
-    display: none;
-}
-
+/* Pure CSS Map Modals */
 .map-modal {
     position: fixed;
     inset: 0;
     z-index: 50;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     padding: 20px;
+}
+
+#map-nemo:checked ~ .map-modals #modal-nemo,
+#map-lev:checked ~ .map-modals #modal-lev,
+#map-shpitsi:checked ~ .map-modals #modal-shpitsi,
+#map-vatra:checked ~ .map-modals #modal-vatra {
+    display: flex;
 }
 
 .map-modal-backdrop {
@@ -549,6 +541,7 @@ h3 {
     inset: 0;
     background-color: rgba(11, 59, 73, 0.72);
     backdrop-filter: blur(4px);
+    cursor: pointer;
 }
 
 .map-modal-dialog {
@@ -584,6 +577,9 @@ h3 {
 }
 
 .close-map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: none;
     background: rgba(255, 255, 255, 0.18);
     color: #ffffff;
@@ -594,6 +590,7 @@ h3 {
     line-height: 1;
     cursor: pointer;
     flex-shrink: 0;
+    user-select: none;
     transition: background-color 0.2s ease;
 }
 
@@ -642,21 +639,9 @@ h3 {
 }
 
 @media (max-width: 820px) {
-    .hotels-grid {
+    .hotels-grid,
+    .features-grid {
         grid-template-columns: 1fr;
-    }
-
-    .geo-box {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .geo-controls {
-        align-items: flex-start;
-    }
-
-    .geo-status {
-        text-align: left;
     }
 }
 
