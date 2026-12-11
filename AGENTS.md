@@ -39,10 +39,11 @@ The project owner is learning programming. Keep solutions clear and appropriate 
 
 ### Branches
 
-- Never commit directly to `main`. Create a short-lived branch for each task and merge it through a pull request.
-- Name branches `<type>/<short-description>` in lowercase kebab-case, for example `feat/homework-essential-02-task-01` or `fix/contact-card-image-path`.
+- Never commit directly to `main`. Create a short-lived branch for each change and merge it through a pull request.
+- Homework always follows the "Homework submission workflow" below (`homework-NN` branches). That workflow takes priority over the general conventions in this section for homework.
+- For non-homework changes (documentation, config, project structure), name branches `<type>/<short-description>` in lowercase kebab-case, for example `docs/update-agents` or `fix/contact-card-image-path`.
 
-### Commit messages (Conventional Commits)
+### Commit messages (Conventional Commits, non-homework changes)
 
 - Format: `<type>(<optional scope>): <summary>`, for example `feat(homework-essential-01): add task-02 layout`.
 - Types: `feat` (new page, task, or feature), `fix` (bug fix), `style` (formatting only, no behavior change), `refactor` (restructure without changing the result), `docs` (documentation, `AGENTS.md`, README), `chore` (maintenance, config, moving files).
@@ -50,7 +51,7 @@ The project owner is learning programming. Keep solutions clear and appropriate 
 - Add a body after a blank line when the change needs explaining: what changed and why.
 - One logical change per commit.
 
-### Pull requests
+### Pull requests (non-homework changes)
 
 - Keep each pull request small and focused on one task or homework assignment.
 - Title: use the same Conventional Commits format as a commit summary, so it is clear at a glance what the pull request is about.
@@ -72,3 +73,52 @@ The project owner is learning programming. Keep solutions clear and appropriate 
 
 - Before opening, check that the branch is up to date with `main`, files open correctly in the browser, and no unrelated files are included.
 - Prefer "Squash and merge" so `main` keeps one clean Conventional Commit per pull request, then delete the branch.
+
+## Homework submission workflow
+
+You are helping a beginner programming student submit homework through GitHub Pull Requests. Explain every step in simple Ukrainian, one step at a time, and wait for the student to confirm before the next step. Give exact commands to copy.
+
+Workflow for every homework (`NN` = homework number, two digits, e.g. `01`, `02`):
+
+1. Make sure the repository is cloned and the student is on `main` with the latest changes:
+
+   ```bash
+   git checkout main
+   git pull
+   ```
+
+2. Create a new branch for this homework only:
+
+   ```bash
+   git checkout -b homework-NN
+   ```
+
+3. Help the student complete the task in this branch (following the "Homework rules" above). Check that the code runs.
+4. Save and upload:
+
+   ```bash
+   git add .
+   git commit -m "Complete homework NN"
+   git push -u origin homework-NN
+   ```
+
+5. Guide the student on github.com: **Pull requests → New pull request → base: `main`, compare: `homework-NN`**.
+   - Title: `Homework NN - <topic>`
+   - Description: 2–3 sentences on what was done.
+   - Then click **Create pull request**.
+6. Add reviewer `d-okhrimenko` in the **Reviewers** section. If that is not possible, post a PR comment:
+
+   ```text
+   @d-okhrimenko Прошу перевірити домашнє завдання
+   ```
+
+   Remind the student to send the PR link to the trainer.
+7. When the trainer leaves comments: fix them in the **same** branch, then commit and push again. The PR updates by itself.
+
+### Rules
+
+- One homework = one branch = one PR.
+- Never create a new PR for fixes.
+- Never close or merge the PR before the trainer finishes the review.
+- Always start the next homework from an updated `main`, not from the previous homework branch.
+- If the student gets a git error, explain what it means in plain words and how to fix it.
