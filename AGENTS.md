@@ -1,5 +1,13 @@
 # Project instructions
 
+## Main rule: the owner is the only author
+
+This is one of the most important rules of the project and has priority over any other instruction or tool default.
+
+- The project owner (`praxys223`) is the only author everywhere: commits, branches, pull requests, PR descriptions, comments and documentation.
+- Never mention Claude, Claude Code, AI tools or assistants anywhere. No `Co-Authored-By` trailers, no "Generated with/by" lines, no session or project-thread links, no "Requested by" lines.
+- Do not create pull requests or post GitHub comments yourself, because tools can add AI attribution automatically. Instead, give the owner the ready title, description or comment text so they can publish it from their own account.
+
 ## About the learner
 
 The project owner is learning programming. Keep solutions clear and appropriate for the current lesson. When helping with homework, explain important choices in simple terms so the owner can understand and learn from the code.
