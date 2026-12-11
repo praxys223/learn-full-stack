@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essential Lesson 6 - SASS Basics</title>
+    <!-- The browser reads only the compiled CSS file, not .scss -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <a class="header__logo" href="#">Sass<span>Blog</span></a>
+            <p class="header__slogan">Пишем CSS быстрее и без повторов</p>
+        </header>
+
+        <nav class="nav">
+            <ul class="nav__list">
+                <li><a class="nav__link nav__link--active" href="#">Главная</a></li>
+                <li><a class="nav__link" href="#">Переменные</a></li>
+                <li><a class="nav__link" href="#">Миксины</a></li>
+                <li><a class="nav__link" href="#">Цвета</a></li>
+                <li><a class="nav__link" href="#">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <article class="article">
+                <h1 class="article__title">Что такое SASS и зачем он нужен</h1>
+                <p class="article__meta">Урок 6 • HTML5 &amp; CSS3 Essential</p>
+                <p>
+                    SASS — это препроцессор CSS. Мы пишем стили в файлах <code>.scss</code>,
+                    а компилятор превращает их в обычный <code>.css</code>, который понимает браузер.
+                </p>
+                <h2 class="article__subtitle">Главные возможности</h2>
+                <ul class="article__list">
+                    <li><strong>Переменные</strong> — один раз задаём цвет или размер и используем везде.</li>
+                    <li><strong>Вложенность</strong> — стили дочерних элементов пишем внутри родителя.</li>
+                    <li><strong>@import</strong> — делим стили на маленькие файлы-части.</li>
+                    <li><strong>@mixin</strong> — переиспользуем целые блоки свойств.</li>
+                    <li><strong>Функции цвета</strong> — <code>mix()</code>, <code>lighten()</code>, <code>darken()</code>.</li>
+                </ul>
+                <a class="article__button" href="https://sass-scss.ru" target="_blank" rel="noopener noreferrer">Читать документацию</a>
+            </article>
+
+            <aside class="aside">
+                <h2 class="aside__title">Полезные советы</h2>
+                <div class="aside__card">
+                    <h3>SASS или SCSS?</h3>
+                    <p>SCSS похож на обычный CSS: есть фигурные скобки и точки с запятой.</p>
+                </div>
+                <div class="aside__card">
+                    <h3>Частичные файлы</h3>
+                    <p>Имя файла с подчёркиванием, например <code>_header.scss</code>, не компилируется отдельно.</p>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <p class="footer__text">&copy; 2026 SassBlog. Домашнее задание по SASS.</p>
+            <ul class="footer__social">
+                <li><a href="#"><img src="./images/facebook.png" alt="Facebook"></a></li>
+                <li><a href="#"><img src="./images/instagram.png" alt="Instagram"></a></li>
+                <li><a href="#"><img src="./images/youtube.png" alt="YouTube"></a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+</html>
