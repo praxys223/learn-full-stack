@@ -1,0 +1,21 @@
+// SCSS syntax: curly braces and semicolons, like regular CSS
+$main-color: #ef476f;
+$text-color: #2b2d42;
+$radius: 8px;
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: $text-color;
+    padding: 30px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: $radius;
+    border: 2px solid $main-color;
+    background-color: mix($main-color, #ffffff, 15%);
+
+    h1 {
+        color: $main-color;
+    }
+}

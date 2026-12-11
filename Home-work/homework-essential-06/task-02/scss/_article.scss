@@ -1,0 +1,63 @@
+// Article (main content) block styles
+
+// Variables of this block
+$article-bg: #ffffff;
+$article-title: #2b2d42;
+$article-accent: #06d6a0;
+$article-radius: 10px;
+
+.article {
+    flex: 3;
+    background-color: $article-bg;
+    padding: 24px;
+    @include border-radius($article-radius);
+    @include box-shadow(0 4px 12px rgba($article-title, 0.1));
+
+    &__title {
+        color: $article-title;
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    &__subtitle {
+        // Blend the title color with the accent color
+        color: mix($article-title, $article-accent, 60%);
+        margin: 20px 0 10px;
+    }
+
+    &__meta {
+        color: lighten($article-title, 40%);
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    &__list {
+        padding-left: 20px;
+
+        li {
+            margin-bottom: 6px;
+        }
+    }
+
+    code {
+        // Very light tint of the accent color
+        background-color: mix($article-accent, $article-bg, 15%);
+        padding: 2px 6px;
+        @include border-radius(4px);
+    }
+
+    &__button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 24px;
+        background-color: $article-accent;
+        color: #ffffff;
+        text-decoration: none;
+        @include border-radius($article-radius);
+        @include transition(background-color 0.3s);
+
+        &:hover {
+            background-color: darken($article-accent, 10%);
+        }
+    }
+}

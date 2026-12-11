@@ -1,0 +1,33 @@
+// Header block styles
+
+// Variables of this block
+$header-bg: #2b2d42;
+$header-accent: #ef476f;
+$header-text: #ffffff;
+$header-padding: 30px;
+
+.header {
+    // mix() blends two colors: 70% of the first color and 30% of the second
+    background-color: mix($header-bg, $header-accent, 70%);
+    color: $header-text;
+    padding: $header-padding;
+    text-align: center;
+    @include border-radius(12px 12px 0 0);
+
+    &__logo {
+        font-size: 36px;
+        font-weight: 700;
+        color: $header-text;
+        text-decoration: none;
+
+        span {
+            color: lighten($header-accent, 10%);
+        }
+    }
+
+    &__slogan {
+        margin-top: 8px;
+        // Text color is a blend of white and the accent color
+        color: mix($header-text, $header-accent, 80%);
+    }
+}

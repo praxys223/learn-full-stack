@@ -1,0 +1,35 @@
+// Footer block styles
+
+// Variables of this block
+$footer-bg: #2b2d42;
+$footer-text: #edf2f4;
+$footer-accent: #06d6a0;
+$footer-icon-size: 32px;
+
+.footer {
+    @include flex(space-between, center);
+    flex-wrap: wrap;
+    gap: 12px;
+    // Dark background with a little green mixed in
+    background-color: mix($footer-bg, $footer-accent, 85%);
+    color: $footer-text;
+    padding: 20px 30px;
+    @include border-radius(0 0 12px 12px);
+
+    &__social {
+        @include flex(center, center);
+        gap: 12px;
+        list-style: none;
+
+        img {
+            display: block;
+            width: $footer-icon-size;
+            height: $footer-icon-size;
+            @include transition(transform 0.3s);
+
+            &:hover {
+                @include prefix(transform, scale(1.15));
+            }
+        }
+    }
+}

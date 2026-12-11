@@ -1,0 +1,56 @@
+// Main styles file. It is compiled into ../style.css
+// Here we style the main container and import the other blocks.
+
+// Mixins must be imported first, so that every block can use them
+@import "mixins";
+
+// Variables of the main container
+$page-bg: #edf2f4;
+$container-bg: #ffffff;
+$container-accent: #8d99ae;
+$container-width: 1100px;
+$font-main: Arial, Helvetica, sans-serif;
+
+* {
+    margin: 0;
+    padding: 0;
+    @include prefix(box-sizing, border-box);
+}
+
+body {
+    font-family: $font-main;
+    line-height: 1.6;
+    // Page background: light gray mixed with a bit of the accent color
+    background-color: mix($page-bg, $container-accent, 85%);
+    padding: 20px;
+}
+
+.container {
+    max-width: $container-width;
+    margin: 0 auto;
+    background-color: $container-bg;
+    @include border-radius(12px);
+    @include box-shadow(0 8px 24px rgba($container-accent, 0.4));
+}
+
+.content {
+    @include flex(space-between, flex-start);
+    gap: 20px;
+    padding: 20px;
+    background-color: mix($container-bg, $page-bg, 50%);
+}
+
+// Small screens: article and aside go one under another
+@media (max-width: 768px) {
+    .content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+// Styles for the other page blocks, each in its own file
+@import "header";
+@import "nav";
+@import "article";
+@import "aside";
+@import "footer";
