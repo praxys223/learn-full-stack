@@ -1,0 +1,37 @@
+@use "sass:color";
+
+$aside-bg: #ffd166;
+$aside-text: #2b2d42;
+$aside-card-bg: #ffffff;
+$aside-padding: 20px;
+
+.aside {
+    flex: 1;
+    background-color: color.mix($aside-bg, #ffffff, 50%);
+    color: $aside-text;
+    padding: $aside-padding;
+    @include border-radius(10px);
+
+    &__title {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    &__card {
+        background-color: $aside-card-bg;
+        padding: $aside-padding * 0.5;
+        margin-bottom: 12px;
+        border-left: 4px solid color.mix($aside-bg, $aside-text, 50%);
+        @include border-radius(6px);
+        @include box-shadow(0 2px 6px rgba($aside-text, 0.08));
+
+        h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        p {
+            font-size: 14px;
+        }
+    }
+}

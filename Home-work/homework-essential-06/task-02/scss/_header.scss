@@ -1,0 +1,30 @@
+@use "sass:color";
+
+$header-bg: #2b2d42;
+$header-accent: #ef476f;
+$header-text: #ffffff;
+$header-padding: 30px;
+
+.header {
+    background-color: color.mix($header-bg, $header-accent, 70%);
+    color: $header-text;
+    padding: $header-padding;
+    text-align: center;
+    @include border-radius(12px 12px 0 0);
+
+    &__logo {
+        font-size: 36px;
+        font-weight: 700;
+        color: $header-text;
+        text-decoration: none;
+
+        span {
+            color: color.adjust($header-accent, $lightness: 10%);
+        }
+    }
+
+    &__slogan {
+        margin-top: 8px;
+        color: color.mix($header-text, $header-accent, 80%);
+    }
+}

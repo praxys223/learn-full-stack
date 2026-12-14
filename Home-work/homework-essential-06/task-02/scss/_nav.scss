@@ -1,0 +1,34 @@
+@use "sass:color";
+
+$nav-bg: #8d99ae;
+$nav-link-color: #2b2d42;
+$nav-hover: #ef476f;
+$nav-gap: 10px;
+
+.nav {
+    background-color: color.mix($nav-bg, #ffffff, 40%);
+    padding: 12px;
+
+    &__list {
+        @include flex(center, center);
+        flex-wrap: wrap;
+        gap: $nav-gap;
+        list-style: none;
+    }
+
+    &__link {
+        display: block;
+        padding: 8px 16px;
+        color: $nav-link-color;
+        text-decoration: none;
+        font-weight: 600;
+        @include border-radius(20px);
+        @include transition((background-color 0.3s, color 0.3s));
+
+        &:hover,
+        &--active {
+            background-color: color.mix($nav-hover, $nav-link-color, 75%);
+            color: #ffffff;
+        }
+    }
+}
