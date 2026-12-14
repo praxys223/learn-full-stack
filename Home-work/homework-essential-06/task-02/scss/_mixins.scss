@@ -1,9 +1,5 @@
-// Mixins for cross-browser layout.
-// They add vendor prefixes (-webkit-, -moz-, -ms-) so older browsers
-// understand the same property.
+// Cross-browser mixins: add vendor prefixes (-webkit-, -moz-, -ms-)
 
-// Universal mixin: adds prefixes to any property.
-// #{$property} is interpolation: the variable value is inserted into the property name.
 @mixin prefix($property, $value) {
     -webkit-#{$property}: $value;
     -moz-#{$property}: $value;
@@ -11,7 +7,6 @@
     #{$property}: $value;
 }
 
-// Flexbox with old prefixed versions of display: flex
 @mixin flex($justify: flex-start, $align: stretch) {
     display: -webkit-box;
     display: -ms-flexbox;

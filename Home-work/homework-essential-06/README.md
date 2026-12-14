@@ -31,7 +31,8 @@ homework-essential-06/
 - The page uses the HTML5 tags `header`, `nav`, `article`, `aside` and `footer`.
 - The main container styles are in `scss/main.scss`; the other blocks are connected with `@import`.
 - Every block file has at least 3 variables, uses a cross-browser mixin from `_mixins.scss`
-  (`prefix`, `flex`, `border-radius`, `box-shadow`, `transition`) and mixes colors with `mix()`.
+  (`prefix`, `flex`, `border-radius`, `box-shadow`, `transition`) and mixes colors with `color.mix()` from the built-in `sass:color` module.
+- `@import` is used because the assignment asks for it. Sass marks it as deprecated, so it prints a warning; in real projects `@use` is used instead.
 
 Open `task-02/index.html` in a browser. To compile the SCSS again after a change:
 

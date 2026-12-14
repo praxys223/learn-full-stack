@@ -1,14 +1,12 @@
-// Navigation block styles
+@use "sass:color";
 
-// Variables of this block
 $nav-bg: #8d99ae;
 $nav-link-color: #2b2d42;
 $nav-hover: #ef476f;
 $nav-gap: 10px;
 
 .nav {
-    // Mix gray with white to make a light background
-    background-color: mix($nav-bg, #ffffff, 40%);
+    background-color: color.mix($nav-bg, #ffffff, 40%);
     padding: 12px;
 
     &__list {
@@ -29,8 +27,7 @@ $nav-gap: 10px;
 
         &:hover,
         &--active {
-            // Blend the link color with the hover color
-            background-color: mix($nav-hover, $nav-link-color, 75%);
+            background-color: color.mix($nav-hover, $nav-link-color, 75%);
             color: #ffffff;
         }
     }
