@@ -1,0 +1,10 @@
+.note {
+  margin-top: 20px;
+  padding: 16px;
+  color: #2b2d42;
+  border-left: 4px solid #06d6a0;
+  background-color: rgb(80.4705882353%, 96.7843137255%, 92.5490196078%);
+}
+.note p {
+  margin: 0;
+}
